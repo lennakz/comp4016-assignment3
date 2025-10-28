@@ -1,0 +1,40 @@
+# ---- Node / npm ----
+app/node_modules/
+app/npm-debug.log*
+app/yarn-debug.log*
+app/yarn-error.log*
+app/pnpm-debug.log*
+app/.pnpm-store/
+
+# Build artifacts
+app/dist/
+app/build/
+app/coverage/
+app/.nyc_output/
+
+# Env files
+*.env
+*.env.*
+.env
+.env.*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# K8s local overrides
+k8s/*.local.yaml
+
+# Archives
+*.zip
+
+# Misc tool caches
+.turbo/
+.vercel/
+.netlify/

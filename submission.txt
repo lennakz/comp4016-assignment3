@@ -1,0 +1,2 @@
+GitHub: https://github.com/lennakz/comp4016-assignment3
+Docker Hub: https://hub.docker.com/repository/docker/lennakz/assignment3/general

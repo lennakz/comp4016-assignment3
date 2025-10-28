@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: app
+  namespace: nickkotok
+spec:
+  serviceName: app-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+      - name: app
+        image: lennakz/assignment3:1.0.0
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DATA_DIR
+          value: "/data"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: "100m"
+        readinessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - curl -fsS http://probe-lb.probe.svc.cluster.local/isAlive | grep -q "^true$"
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 1Gi

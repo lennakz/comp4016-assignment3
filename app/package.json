@@ -1,0 +1,12 @@
+{
+  "name": "comp4016-assignment3",
+  "version": "1.0.0",
+  "description": "Simple HTTP app for Kubernetes assignment (StatefulSet, HPA, readinessProbe).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
